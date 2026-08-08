@@ -1,45 +1,32 @@
 /**
- * Sample React Native App
- * https://github.com/facebook/react-native
+ * ------------------------------------------------------------
+ * Archivo: App.tsx
+ * Proyecto: Barco Velero Hotel
+ * Autor: Diana Salomé Luna Gavilanes
+ * Diplomado: Diseño y Programación de Apps
  *
- * @format
+ * Descripción:
+ * Punto de entrada principal de la aplicación.
+ * Inicializa la navegación principal mediante AppNavigator.
+ * ------------------------------------------------------------
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+import AppNavigator from './src/navigation/AppNavigator';
 
+/**
+ * Componente principal de la aplicación.
+ *
+ * Responsabilidades:
+ * - Inicializar el proveedor de Safe Area.
+ * - Cargar la navegación principal.
+ */
+export default function App() {
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <AppNavigator />
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
