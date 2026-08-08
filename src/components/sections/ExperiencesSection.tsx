@@ -46,7 +46,7 @@ export default function ExperiencesSection({
   horizontal
   showsHorizontalScrollIndicator={false}
   contentContainerStyle={styles.scrollContent}
-  pagingEnabled
+  //pagingEnabled
   onScroll={(event) => {
 
     const page = Math.round(
